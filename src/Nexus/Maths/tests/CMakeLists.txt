@@ -29,5 +29,6 @@ if(EMSCRIPTEN)
     )
 endif()
 
+target_compile_features(MathsUnitTests INTERFACE cxx_std_23)
 copy_runtime_deps(MathsUnitTests)
 gtest_discover_tests(MathsUnitTests DISCOVERY_MODE PRE_TEST)
