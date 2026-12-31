@@ -401,7 +401,10 @@ namespace Nexus::Graphics
 
             std::string log(logLength, '\0');
             context->GetProgramInfoLog(m_ShaderHandle, logLength, nullptr, log.data());
-            NX_ERROR(log);
+
+            std::string output =
+                std::format("Error compiling pipeline [{}]: {}", this->GetPipelineDescription().DebugName, log);
+            NX_ERROR(output);
         }
 
         for (const auto &module : modules)

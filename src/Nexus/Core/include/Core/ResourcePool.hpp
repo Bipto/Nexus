@@ -48,10 +48,10 @@ namespace Nexus
 
       private:
         /// @brief An integer containing the index of the handle
-        uint32_t m_Index = 0;
+        uint32_t m_Index = std::numeric_limits<uint32_t>::max();
 
         /// @brief An integer containing the generation of the handle
-        uint32_t m_Generation = 0;
+        uint32_t m_Generation = std::numeric_limits<uint32_t>::max();
 
         /// @brief A pointer to the parent resource pool of the handle
         void *m_Parent = nullptr;

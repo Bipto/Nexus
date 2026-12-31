@@ -20,6 +20,10 @@
 #include "Surface/WGL/SurfaceWGL.hpp"
 #elif defined(__linux__)
 #include "Surface/EGL/SurfaceEGL.hpp"
+#elif defined(__EMSCRIPTEN__)
+#include "Surface/WebGL/SurfaceWebGL.hpp"
+#else
+#pragma error "No surface defined"
 #endif
 
 #include "Platform/OpenGL/OpenGLInclude.hpp"
@@ -190,7 +194,12 @@ namespace Nexus::Graphics
 
     SurfaceHandle GraphicsDeviceOpenGL::CreateSurfaceFromHTML(const std::string &canvasId)
     {
+#if defined(__EMSCRIPTEN__)
+        auto surface = std::make_unique<SurfaceWebGL>(canvasId, this);
+        return m_Resources.Surfaces.CreateShared(std::move(surface));
+#else
         return {};
+#endif
     }
 
     Ref<PhysicalDeviceOpenGL> GraphicsDeviceOpenGL::GetPhysicalDeviceOpenGL()

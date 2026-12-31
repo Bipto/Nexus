@@ -44,6 +44,20 @@ else()
     copy_directory_to_target_output(Demo resources)
 endif()
 
+target_compile_options(Demo PRIVATE
+    -O0
+    -g3
+)
+
+target_link_options(Demo PRIVATE
+    -O0
+    -g3
+    -gsource-map
+    -sSAFE_HEAP=1
+    -sASSERTIONS=2
+    -sSTACK_OVERFLOW_CHECK=2
+)
+
 #set the working directory to the executable directory and startup project to the Demo project
 #this ONLY applies to Visual Studio
 foreach(cfg Debug Release RelWithDebInfo MinSizeRel)

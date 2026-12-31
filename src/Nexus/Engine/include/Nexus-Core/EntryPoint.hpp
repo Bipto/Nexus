@@ -27,15 +27,22 @@ namespace Nexus
     /// execute successfully
     inline int Main(const CommandLineArguments &arguments)
     {
-        Nexus::Init();
+        try
+        {
+            Nexus::Init();
 
-        Application *app = CreateApplication(arguments);
-        Nexus::Run(app);
-        delete app;
+            Application *app = CreateApplication(arguments);
+            Nexus::Run(app);
+            delete app;
 
-        Nexus::Shutdown();
-
-        return 0;
+            Nexus::Shutdown();
+            return 0;
+        }
+        catch (const std::exception &e)
+        {
+            NX_ERROR(e.what());
+            return -1;
+        }
     }
 } // namespace Nexus
 

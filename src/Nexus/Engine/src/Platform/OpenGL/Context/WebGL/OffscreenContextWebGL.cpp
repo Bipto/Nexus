@@ -59,7 +59,8 @@ namespace Nexus::GL
             std::cout << "Failed to create context" << std::endl;
         }
 
-        MakeCurrent();
+        bool current = MakeCurrent();
+        NX_VALIDATE(current, "Failed to make context current");
     }
 
     OffscreenContextWebGL::~OffscreenContextWebGL()
@@ -68,7 +69,15 @@ namespace Nexus::GL
 
     bool OffscreenContextWebGL::MakeCurrent()
     {
-        emscripten_webgl_make_context_current(m_Context);
+        EMSCRIPTEN_RESULT result = emscripten_webgl_make_context_current(m_Context);
+
+        if (result != EMSCRIPTEN_RESULT_SUCCESS)
+        {
+            NX_ERROR(std::format("Failed to make WebGL context current: {}", static_cast<int>(result)));
+
+            return false;
+        }
+
         return true;
     }
 

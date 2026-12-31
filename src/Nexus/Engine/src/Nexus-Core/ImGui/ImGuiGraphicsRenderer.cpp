@@ -18,8 +18,8 @@ static std::string GetImGuiShaderVertexSource()
                          "layout(location = 1) in vec2 a_TexCoord;\n"
                          "layout(location = 2) in vec4 a_Colour;\n"
 
-                         "layout(location = 0) out vec2 o_Frag_UV;\n"
-                         "layout(location = 1) out vec4 o_Frag_Colour;\n"
+                         "layout(location = 0) out vec2 a_Frag_UV;\n"
+                         "layout(location = 1) out vec4 a_Frag_Colour;\n"
 
                          "layout(push_constant) uniform PushConstants\n"
                          "{\n"
@@ -29,8 +29,8 @@ static std::string GetImGuiShaderVertexSource()
                          "void main()\n"
                          "{\n"
                          "    gl_Position = pushConstants.MVP * vec4(a_Position, 0.0, 1.0);\n"
-                         "    o_Frag_UV = vec2(a_TexCoord.x, a_TexCoord.y);\n"
-                         "    o_Frag_Colour = a_Colour;\n"
+                         "    a_Frag_UV = vec2(a_TexCoord.x, a_TexCoord.y);\n"
+                         "    a_Frag_Colour = a_Colour;\n"
                          "}";
     return shader;
 }

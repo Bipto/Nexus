@@ -55,6 +55,9 @@ namespace Nexus::Utils
 #elif defined(__linux__)
         auto x11Info = window->GetX11Info();
         return graphicsDevice->CreateSurfaceFromX11(x11Info.display, x11Info.screen, x11Info.window);
+#elif defined(__EMSCRIPTEN__)
+        auto emscriptenInfo = window->GetEmscriptenInfo();
+        return graphicsDevice->CreateSurfaceFromHTML(emscriptenInfo.canvasId);
 #endif
 
         throw std::runtime_error("Failed to create surface for window: Unsupported platform");

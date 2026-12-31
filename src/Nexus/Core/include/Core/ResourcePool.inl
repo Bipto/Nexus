@@ -10,17 +10,20 @@ namespace Nexus
     {
     }
 
-    template <typename Tag> uint32_t HandleT<Tag>::GetIndex() const
+    template <typename Tag>
+    uint32_t HandleT<Tag>::GetIndex() const
     {
         return m_Index;
     }
 
-    template <typename Tag> uint32_t HandleT<Tag>::GetGeneration() const
+    template <typename Tag>
+    uint32_t HandleT<Tag>::GetGeneration() const
     {
         return m_Generation;
     }
 
-    template <typename Tag> inline void *HandleT<Tag>::GetParent() const
+    template <typename Tag>
+    inline void *HandleT<Tag>::GetParent() const
     {
         return m_Parent;
     }
@@ -36,37 +39,44 @@ namespace Nexus
     {
     }
 
-    template <typename T, typename Handle> T *SharedHandle<T, Handle>::operator->()
+    template <typename T, typename Handle>
+    T *SharedHandle<T, Handle>::operator->()
     {
         return m_Pool->Get(m_Handle);
     }
 
-    template <typename T, typename Handle> const T *SharedHandle<T, Handle>::operator->() const
+    template <typename T, typename Handle>
+    const T *SharedHandle<T, Handle>::operator->() const
     {
         return m_Pool->Get(m_Handle);
     }
 
-    template <typename T, typename Handle> T &SharedHandle<T, Handle>::operator*()
+    template <typename T, typename Handle>
+    T &SharedHandle<T, Handle>::operator*()
     {
         return *m_Pool->Get(m_Handle);
     }
 
-    template <typename T, typename Handle> const T &SharedHandle<T, Handle>::operator*() const
+    template <typename T, typename Handle>
+    const T &SharedHandle<T, Handle>::operator*() const
     {
         return *m_Pool->Get(m_Handle);
     }
 
-    template <typename T, typename Handle> bool SharedHandle<T, Handle>::IsValid() const
+    template <typename T, typename Handle>
+    bool SharedHandle<T, Handle>::IsValid() const
     {
         return m_Pool && m_Pool->Get(m_Handle);
     }
 
-    template <typename T, typename Handle> Handle SharedHandle<T, Handle>::Raw() const
+    template <typename T, typename Handle>
+    Handle SharedHandle<T, Handle>::Raw() const
     {
         return m_Handle;
     }
 
-    template <typename T, typename Handle> T *SharedHandle<T, Handle>::GetResource()
+    template <typename T, typename Handle>
+    T *SharedHandle<T, Handle>::GetResource()
     {
         if (!m_Pool)
         {
@@ -76,7 +86,8 @@ namespace Nexus
         return m_Pool->Get(m_Handle);
     }
 
-    template <typename T, typename Handle> const T *SharedHandle<T, Handle>::GetResource() const
+    template <typename T, typename Handle>
+    const T *SharedHandle<T, Handle>::GetResource() const
     {
         if (!m_Pool)
         {
@@ -86,9 +97,22 @@ namespace Nexus
         return m_Pool->Get(m_Handle);
     }
 
-    template <typename T, typename Handle> template <typename Derived> Derived *SharedHandle<T, Handle>::AsDerived()
+    template <typename T, typename Handle>
+    template <typename Derived>
+    Derived *SharedHandle<T, Handle>::AsDerived()
     {
+        if (!m_Pool)
+        {
+            return nullptr;
+        }
+
         T *ptr = m_Pool->Get(m_Handle);
+
+        if (!ptr)
+        {
+            return nullptr;
+        }
+
         return dynamic_cast<Derived *>(ptr);
     }
 
@@ -96,8 +120,19 @@ namespace Nexus
     template <typename Derived>
     const Derived *SharedHandle<T, Handle>::AsDerived() const
     {
-        T *ptr = m_Pool->Get(m_Handle);
-        return dynamic_cast<Derived *>(ptr);
+        if (!m_Pool)
+        {
+            return nullptr;
+        }
+
+        const T *ptr = m_Pool->Get(m_Handle);
+
+        if (!ptr)
+        {
+            return nullptr;
+        }
+
+        return dynamic_cast<const Derived *>(ptr);
     }
 
     template <typename T, typename Handle>
@@ -125,12 +160,14 @@ namespace Nexus
         return *this;
     }
 
-    template <typename T, typename Handle> UniqueHandle<T, Handle>::~UniqueHandle()
+    template <typename T, typename Handle>
+    UniqueHandle<T, Handle>::~UniqueHandle()
     {
         Reset();
     }
 
-    template <typename T, typename Handle> void UniqueHandle<T, Handle>::Reset()
+    template <typename T, typename Handle>
+    void UniqueHandle<T, Handle>::Reset()
     {
         if (m_Pool)
         {
@@ -139,37 +176,44 @@ namespace Nexus
         }
     }
 
-    template <typename T, typename Handle> T *UniqueHandle<T, Handle>::operator->()
+    template <typename T, typename Handle>
+    T *UniqueHandle<T, Handle>::operator->()
     {
         return m_Pool->Get(m_Handle);
     }
 
-    template <typename T, typename Handle> const T *UniqueHandle<T, Handle>::operator->() const
+    template <typename T, typename Handle>
+    const T *UniqueHandle<T, Handle>::operator->() const
     {
         return m_Pool->Get(m_Handle);
     }
 
-    template <typename T, typename Handle> T &UniqueHandle<T, Handle>::operator*()
+    template <typename T, typename Handle>
+    T &UniqueHandle<T, Handle>::operator*()
     {
         return *m_Pool->Get(m_Handle);
     }
 
-    template <typename T, typename Handle> const T &UniqueHandle<T, Handle>::operator*() const
+    template <typename T, typename Handle>
+    const T &UniqueHandle<T, Handle>::operator*() const
     {
         return *m_Pool->Get(m_Handle);
     }
 
-    template <typename T, typename Handle> bool UniqueHandle<T, Handle>::IsValid() const
+    template <typename T, typename Handle>
+    bool UniqueHandle<T, Handle>::IsValid() const
     {
         return m_Pool && m_Pool->Get(m_Handle);
     }
 
-    template <typename T, typename Handle> Handle UniqueHandle<T, Handle>::Raw() const
+    template <typename T, typename Handle>
+    Handle UniqueHandle<T, Handle>::Raw() const
     {
         return m_Handle;
     }
 
-    template <typename T, typename Handle> T *UniqueHandle<T, Handle>::GetResource()
+    template <typename T, typename Handle>
+    T *UniqueHandle<T, Handle>::GetResource()
     {
         if (!m_Pool)
         {
@@ -179,7 +223,9 @@ namespace Nexus
         return m_Pool->Get(m_Handle);
     }
 
-    template <typename T, typename Handle> template <typename Derived> Derived *UniqueHandle<T, Handle>::AsDerived()
+    template <typename T, typename Handle>
+    template <typename Derived>
+    Derived *UniqueHandle<T, Handle>::AsDerived()
     {
         T *ptr = m_Pool->Get(m_Handle);
         return static_cast<Derived *>(ptr);
@@ -193,7 +239,8 @@ namespace Nexus
         return static_cast<Derived *>(ptr);
     }
 
-    template <typename T, typename Handle> const T *UniqueHandle<T, Handle>::GetResource() const
+    template <typename T, typename Handle>
+    const T *UniqueHandle<T, Handle>::GetResource() const
     {
         if (!m_Pool)
         {
@@ -203,7 +250,8 @@ namespace Nexus
         return m_Pool->Get(m_Handle);
     }
 
-    template <typename T, typename Handle> Handle ResourcePool<T, Handle>::Create(std::unique_ptr<T> resource)
+    template <typename T, typename Handle>
+    Handle ResourcePool<T, Handle>::Create(std::unique_ptr<T> resource)
     {
         uint32_t index;
 
@@ -249,7 +297,8 @@ namespace Nexus
         return Handle(index, e.generation, this);
     }
 
-    template <typename T, typename Handle> void ResourcePool<T, Handle>::Destroy(Handle handle)
+    template <typename T, typename Handle>
+    void ResourcePool<T, Handle>::Destroy(Handle handle)
     {
         // we need to validate that this resource handle belongs to this pool
         if (handle.GetParent() != this)
@@ -302,7 +351,8 @@ namespace Nexus
         return UniqueHandle<T, Handle>(this, h);
     }
 
-    template <typename T, typename Handle> T *ResourcePool<T, Handle>::Get(Handle handle)
+    template <typename T, typename Handle>
+    T *ResourcePool<T, Handle>::Get(Handle handle)
     {
         // we need to validate that this resource handle belongs to this pool
         if (handle.GetParent() == nullptr || handle.GetParent() != this)

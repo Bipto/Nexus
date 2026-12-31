@@ -36,8 +36,10 @@ endif()
 ##################################################################################
 #-----------------------------------Tracy-----------------------------------------
 ##################################################################################
-# Skip Tracy when using MinGW or Clang-cl
-if (NOT MINGW AND NOT (CMAKE_CXX_COMPILER_ID STREQUAL "Clang" AND CMAKE_CXX_SIMULATE_ID STREQUAL "MSVC"))
+# Skip Tracy when using MinGW or Clang-cl or Emscripten
+if (NOT MINGW AND NOT EMSCRIPTEN
+	AND NOT (CMAKE_CXX_COMPILER_ID STREQUAL "Clang"
+	AND CMAKE_CXX_SIMULATE_ID STREQUAL "MSVC"))
 
 	CPMAddPackage(
 		NAME tracy

@@ -799,8 +799,8 @@ namespace Nexus::GL
             m_Context.UnmapBuffer(GL_COPY_READ_BUFFER);
         }
 #else
-        glBindBuffer(GL_COPY_READ_BUFFER, buffer);
-        glGetBufferSubData(GL_COPY_READ_BUFFER, offset, size, data);
+        glCall(glBindBuffer(GL_COPY_READ_BUFFER, buffer));
+        glCall(glGetBufferSubData(GL_COPY_READ_BUFFER, offset, size, data));
 #endif
     }
 
@@ -823,6 +823,7 @@ namespace Nexus::GL
         return glMapBufferRange(GL_COPY_READ_BUFFER, offset, length, access);
 #endif
     }
+
     GLuint IGLContext::CreateFramebuffer()
     {
         MakeCurrent();
@@ -832,15 +833,20 @@ namespace Nexus::GL
 #if !defined(__EMSCRIPTEN__)
         if (m_Context.CreateFramebuffers)
         {
-            m_Context.CreateFramebuffers(1, &framebuffer);
+            glCall(m_Context.CreateFramebuffers(1, &framebuffer));
         }
         else
         {
-            m_Context.GenFramebuffers(1, &framebuffer);
+            glCall(m_Context.GenFramebuffers(1, &framebuffer));
         }
 #else
-        glGenFramebuffers(1, &framebuffer);
+        glCall(glGenFramebuffers(1, &framebuffer));
 #endif
+
+        if (framebuffer == 0)
+        {
+            NX_ERROR("Failed to create framebuffer");
+        }
 
         return framebuffer;
     }
@@ -850,9 +856,9 @@ namespace Nexus::GL
         MakeCurrent();
 
 #if !defined(__EMSCRIPTEN__)
-        m_Context.DeleteFramebuffers(1, &framebuffer);
+        glCall(m_Context.DeleteFramebuffers(1, &framebuffer));
 #else
-        glDeleteFramebuffers(1, &framebuffer);
+        glCall(glDeleteFramebuffers(1, &framebuffer));
 #endif
     }
 

@@ -221,7 +221,7 @@ if (NX_PLATFORM_EGL)
 endif()
 
 if (NX_PLATFORM_WEBGL)
-  file (GLOB_RECURSE NEXUS_WEBGL_SOURCES "src/Platform/OpenGL/Context/WebGL/*.cpp" "src/Platform/OpenGL/Context/WebGL/*.hpp")
+  file (GLOB_RECURSE NEXUS_WEBGL_SOURCES "src/Platform/OpenGL/Context/WebGL/*.cpp" "src/Platform/OpenGL/Context/WebGL/*.hpp" "src/Platform/OpenGL/Surface/WebGL/*.cpp" "src/Platform/OpenGL/Surface/WebGL/*.hpp")
   list (APPEND ENGINE_SOURCES ${NEXUS_WEBGL_SOURCES})
 endif()
 

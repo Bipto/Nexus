@@ -116,7 +116,13 @@ namespace Nexus::Graphics
         FramebufferTextureCreateDescription framebufferDesc = {};
         framebufferDesc.Width = m_SwapchainWidth;
         framebufferDesc.Height = m_SwapchainHeight;
+
+#if defined(__EMSCRIPTEN__)
+        framebufferDesc.Samples = 1;
+#else
         framebufferDesc.Samples = m_Description.Samples;
+#endif
+
         framebufferDesc.ColourAttachmentFormats = {m_ColourFormat};
         framebufferDesc.DepthAttachmentFormat = m_DepthFormat;
         m_Framebuffer = Utils::CreateFramebuffer(m_Device, framebufferDesc);
