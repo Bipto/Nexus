@@ -2,9 +2,6 @@ cmake_minimum_required(VERSION 3.30)
 
 include(cmake/GetCPM.cmake)
 
-file(READ "${CMAKE_SOURCE_DIR}/version.txt" PROJECT_VERSION_RAW)
-string(STRIP "${PROJECT_VERSION_RAW}" PROJECT_VERSION_RAW)
-
 project(Nexus
     VERSION ${PROJECT_VERSION_RAW}
     LANGUAGES C CXX
@@ -53,14 +50,14 @@ endif()
 # ------------------------------------------------------------
 # sccache integration
 # ------------------------------------------------------------
-find_program(SCCACHE_PROGRAM sccache)
-if (SCCACHE_PROGRAM)
-    set(CMAKE_C_COMPILER_LAUNCHER   "${SCCACHE_PROGRAM}")
-    set(CMAKE_CXX_COMPILER_LAUNCHER "${SCCACHE_PROGRAM}")
-    message(STATUS "Sccache found: ${SCCACHE_PROGRAM}")
-else()
-    message(STATUS "Sccache not found")
-endif()
+#find_program(SCCACHE_PROGRAM sccache)
+#if (SCCACHE_PROGRAM)
+#    set(CMAKE_C_COMPILER_LAUNCHER   "${SCCACHE_PROGRAM}")
+#    set(CMAKE_CXX_COMPILER_LAUNCHER "${SCCACHE_PROGRAM}")
+#    message(STATUS "Sccache found: ${SCCACHE_PROGRAM}")
+#else()
+#    message(STATUS "Sccache not found")
+#endif()
 
 # ------------------------------------------------------------
 # Global options
